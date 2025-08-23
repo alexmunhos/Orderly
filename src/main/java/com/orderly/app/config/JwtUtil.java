@@ -9,7 +9,7 @@ import java.util.Date;
 
 @Component
 public class JwtUtil {
-    private static final String SECRET = "umaChaveSecretaMuitoSeguraComPeloMenos32Caracteres";
+    private static final String SECRET = "umaChaveSecretaMuitoSeguraComPel";
     private static final long EXPIRATION = 1000 * 60 * 60; // 1 hora
 
     private final Key key = Keys.hmacShaKeyFor(SECRET.getBytes());
