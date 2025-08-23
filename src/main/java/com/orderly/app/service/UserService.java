@@ -31,6 +31,11 @@ public class UserService {
         if (userRepository.findByUsername(request.getUsername()).isPresent()) {
             throw new RuntimeException("Usuário já existe!");
         }
+
+        if (request.getPassword().length() < 8) {
+            throw new IllegalArgumentException("Senha deve ter pelo menos 8 caracteres");
+        }
+
         User user = User.builder()
                 .username(request.getUsername())
                 .password(passwordEncoder.encode(request.getPassword()))
